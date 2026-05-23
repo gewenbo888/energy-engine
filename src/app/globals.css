@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --void: #05060b;
+  --ember: #ff9e2c;
+  --plasma: #2de2d6;
+  --flux: #c861ff;
+  --ghost: #f0ece3;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--void);
+  color: var(--ghost);
+}
+
+body {
+  background-color: #05060b;
+  background-image:
+    radial-gradient(ellipse 1100px 640px at 14% -10%, rgba(255, 158, 44, 0.15), transparent 60%),
+    radial-gradient(ellipse 980px 540px at 90% 0%, rgba(45, 226, 214, 0.10), transparent 62%),
+    radial-gradient(ellipse 1240px 700px at 50% 120%, rgba(200, 97, 255, 0.13), transparent 60%);
+  font-family: "Sora", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(255, 158, 44, 0.4); color: #fff7ec; }
+
+.display { font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif; font-weight: 700; letter-spacing: -0.015em; }
+.zh { font-family: "Noto Sans SC", sans-serif; font-weight: 500; }
+.label-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.24em; text-transform: uppercase; font-size: 0.62rem; color: #ffce82;
+}
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+.ember-text {
+  color: #ffce82;
+  text-shadow: 0 0 24px rgba(255, 158, 44, 0.65), 0 0 70px rgba(249, 115, 22, 0.3);
+}
+.plasma-text {
+  color: #9bf7f0;
+  text-shadow: 0 0 22px rgba(45, 226, 214, 0.6);
+}
+.flux-text {
+  color: #e8bcff;
+  text-shadow: 0 0 22px rgba(200, 97, 255, 0.55);
+}
+
+/* holographic instrument panel */
+.holo {
+  background: linear-gradient(155deg, rgba(27, 31, 48, 0.66), rgba(8, 9, 15, 0.92));
+  border: 1px solid rgba(255, 206, 130, 0.12);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.holo:hover { border-color: rgba(255, 158, 44, 0.4); box-shadow: 0 0 40px -16px rgba(255, 158, 44, 0.5); }
+
+/* spectrum divider */
+.rule-energy {
+  background: linear-gradient(90deg, transparent, rgba(255,158,44,0.65) 16%, rgba(45,226,214,0.5) 50%, rgba(200,97,255,0.5) 84%, transparent);
+}
+
+/* faint grid backdrop */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 206, 130, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 206, 130, 0.045) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+/* animated dash flow for field lines / connections */
+@keyframes flow { to { stroke-dashoffset: -36; } }
+.flow { stroke-dasharray: 4 8; animation: flow 1.4s linear infinite; }
+
+@keyframes pulseGlow { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+.pulse { animation: pulseGlow 2.4s ease-in-out infinite; }
+
+@keyframes drift { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+.drift { animation: drift 7s ease-in-out infinite; }
+
+@keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+.rise-in { animation: riseIn 0.9s cubic-bezier(0.2,0.7,0.2,1) both; }
+.lang-fade { animation: riseIn 0.42s ease both; }
+
+/* scanning ticker */
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.ticker { animation: ticker 38s linear infinite; }
+
+/* slow rotation for stars / turbines / orbitals */
+@keyframes spinslow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spinslow 24s linear infinite; transform-origin: center; }
+
+/* blinking caret */
+@keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+.caret { animation: blink 1s step-end infinite; }
+
+::-webkit-scrollbar { width: 10px; background: #05060b; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #2a1d12, #3a2a14); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #f97316; }
